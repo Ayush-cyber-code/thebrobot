@@ -365,18 +365,19 @@ class SalesPingRolePanelView(discord.ui.View):
             return
 
         member = interaction.user
-        if role in member.roles:
-            await interaction.response.send_message(
-                "You already have the Sales Ping role.",
-                ephemeral=True,
-            )
-            return
-
         try:
+            if role in member.roles:
+                await member.remove_roles(role, reason="Member opted out through the stock updates role panel")
+                await interaction.response.send_message(
+                    "You will no longer get pinged for stock updates and exclusive offers.",
+                    ephemeral=True,
+                )
+                return
+
             await member.add_roles(role, reason="Member opted in through the stock updates role panel")
         except (discord.Forbidden, discord.HTTPException):
             await interaction.response.send_message(
-                "I could not assign the Sales Ping role. Please contact a server moderator.",
+                "I could not update your Sales Ping role. Please contact a server moderator.",
                 ephemeral=True,
             )
             return
