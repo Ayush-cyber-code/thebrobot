@@ -9,6 +9,7 @@ import discord
 from .helpers import role_ids
 from .settings import (
     ADMIN_GIVER_ROLES,
+    SALES_PING_ROLE_ID,
     TICKET_TRANSCRIPTS_CHANNEL_ID,
     MM_FORM_STATE_FILE,
     VERIFIED_ROLE_ID,
@@ -336,6 +337,52 @@ class VerifyView(discord.ui.View):
             return
         await interaction.response.send_message(
             embed=build_interaction_embed(interaction, "Verification Complete", "You are verified and can now access the server.", level="success", target=member),
+            ephemeral=True,
+        )
+
+
+class SalesPingRolePanelView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    @discord.ui.button(
+        label="Get Stock Pings",
+        style=discord.ButtonStyle.success,
+        custom_id="sales_ping_role:assign:v1",
+    )
+    async def assign_sales_ping_role(
+        self,
+        interaction: discord.Interaction,
+        _: discord.ui.Button,
+    ) -> None:
+        guild = interaction.guild
+        role = guild.get_role(SALES_PING_ROLE_ID) if guild else None
+        if role is None:
+            await interaction.response.send_message(
+                "The Sales Ping role is unavailable in this server.",
+                ephemeral=True,
+            )
+            return
+
+        member = interaction.user
+        if role in member.roles:
+            await interaction.response.send_message(
+                "You already have the Sales Ping role.",
+                ephemeral=True,
+            )
+            return
+
+        try:
+            await member.add_roles(role, reason="Member opted in through the stock updates role panel")
+        except (discord.Forbidden, discord.HTTPException):
+            await interaction.response.send_message(
+                "I could not assign the Sales Ping role. Please contact a server moderator.",
+                ephemeral=True,
+            )
+            return
+
+        await interaction.response.send_message(
+            "You will now get pinged for stock updates and exclusive offers!",
             ephemeral=True,
         )
 

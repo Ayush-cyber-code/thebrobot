@@ -15,6 +15,7 @@ class ModBot(commands.Bot):
             return
 
         from .views import (
+            SalesPingRolePanelView,
             StickyPanel,
             VerifyView,
         )
@@ -23,6 +24,7 @@ class ModBot(commands.Bot):
         # Keep one authoritative persistent-view registry so restarts and reconnects stay aligned.
         self.add_view(VerifyView())
         self.add_view(StickyPanel())
+        self.add_view(SalesPingRolePanelView())
         
         register_ticket_views()
 

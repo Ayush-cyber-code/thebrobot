@@ -57,6 +57,7 @@ HELP_SECTIONS = [
         "Panels / owner tools",
         [
             {"names": ("verifypanel",), "display": "`!verifypanel`", "description": "Send the verify panel. Bot owner only."},
+            {"names": ("rolepanel",), "display": "`!rolepanel`", "description": "Send the Sales Ping role panel. Bot owner only."},
             {"names": ("sticky",), "display": "`!sticky`", "description": "Open the sticky-message panel. Admin giver only."},
             {"names": ("unsticky",), "display": "`!unsticky`", "description": "Remove the sticky message from the current channel. Admin giver only."},
             {"names": ("data",), "display": "`!data`", "description": "DM stored data files. Bot owner only."},

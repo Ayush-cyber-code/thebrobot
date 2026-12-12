@@ -66,6 +66,7 @@ TICKETS_CATEGORY_ID = 1570501020386201681  # Replace with the category ID for ti
 TICKET_TRANSCRIPTS_CHANNEL_ID = 1536978487561429033  # Channel where transcript files and ticket summary embeds are posted.
 EXCHANGER_ROLE_ID = 1569619513459220550  # Replace with the exchanger team role ID.
 SALES_TEAM_ROLE_ID = 1567959140502868098  # Replace with the buy/sell team role ID.
+SALES_PING_ROLE_ID = 1581350502174687374
 CUSTOMER_ROLE_ID = 1537454783269703891
 TICKET_STATE_FILE = BASE_DIR / "tickets.json"
 MM_FORM_STATE_FILE = BASE_DIR / "mm_forms.json"

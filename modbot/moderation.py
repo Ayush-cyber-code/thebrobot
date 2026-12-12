@@ -28,7 +28,7 @@ from .settings import (
 from .state import is_automod_enabled, set_automod_enabled
 from .storage import load_warns, save_warns
 from .ui import build_command_embed, build_embed
-from .views import MMFormPanelView, VerifyView, build_mm_form_panel_embed, build_verify_panel_embed, save_mm_form_state
+from .views import MMFormPanelView, SalesPingRolePanelView, VerifyView, build_mm_form_panel_embed, build_verify_panel_embed, save_mm_form_state
 
 CUSTOMER_MANAGEMENT_ROLES = set(ADMIN_GIVER_ROLES) | {
     EXCHANGER_ROLE_ID,
@@ -671,3 +671,20 @@ async def verifypanel(ctx):
 
     await ctx.send(embed=build_verify_panel_embed(), view=VerifyView())
     await log_moderation_command_use(ctx.guild, ctx.author, "verifypanel")
+
+
+@bot.command(name="rolepanel")
+async def rolepanel(ctx):
+    if ctx.author.id != BOT_OWNER_ID:
+        await send_notice(ctx, "You cannot use this command.", level="error")
+        return
+
+    if ctx.guild is None:
+        await send_notice(ctx, "Run this command in the server where the panel should appear.", level="error")
+        return
+
+    await ctx.send(
+        "Click the button below to start getting pinged for stock updates and exclusive offers !",
+        view=SalesPingRolePanelView(),
+    )
+    await log_moderation_command_use(ctx.guild, ctx.author, "rolepanel")
