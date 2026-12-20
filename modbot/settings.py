@@ -128,6 +128,8 @@ ALLOWED_DOMAINS = (
     "media.discordapp.net",
     "tenor.com",
     "giphy.com",
+    "klipy.com",
+    "kilpy.com",
 )
 
 ZERO_WIDTH_PATTERN = re.compile(r"[\u200B-\u200F\uFEFF]")

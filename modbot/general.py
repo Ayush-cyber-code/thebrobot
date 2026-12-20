@@ -61,7 +61,7 @@ HELP_SECTIONS = [
             {"names": ("sticky",), "display": "`!sticky`", "description": "Open the sticky-message panel. Admin giver only."},
             {"names": ("unsticky",), "display": "`!unsticky`", "description": "Remove the sticky message from the current channel. Admin giver only."},
             {"names": ("data",), "display": "`!data`", "description": "DM stored data files. Bot owner only."},
-            {"names": ("disableautomod", "enableautomod"), "display": "`!disableautomod` / `!enableautomod`", "description": "Toggle automod. Admin-giver roles only."},
+            {"names": ("disableautomod", "enableautomod"), "display": "`!disableautomod` / `!enableautomod`", "description": "Toggle word and spam filtering. Link and media moderation stay active. Admin-giver roles only."},
         ],
     ),
     (

@@ -1218,7 +1218,7 @@ async def handle_media_message(message: discord.Message) -> None:
     content_lower = (message.content or "").lower()
     media_sources = collect_message_media_sources(message)
     has_media_link = bool(media_sources)
-    is_gif_site = "tenor.com" in content_lower or "giphy.com" in content_lower
+    is_gif_site = any(domain in content_lower for domain in ("tenor.com", "giphy.com", "klipy.com", "kilpy.com"))
     attachments = message.attachments
     embeds = message.embeds
 
@@ -1236,7 +1236,7 @@ async def handle_media_message(message: discord.Message) -> None:
         return
 
     timestamps = user_media_times[member.id]
-    for attachment in attachments:
+    for attachment in attachments if is_automod_enabled() else ():
         timestamps.append(now)
         while timestamps and now - timestamps[0] > MEDIA_SPAM_WINDOW:
             timestamps.popleft()

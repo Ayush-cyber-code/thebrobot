@@ -640,12 +640,12 @@ async def disable_automod(ctx):
         return
 
     if not is_automod_enabled():
-        await send_notice(ctx, "Automod is already disabled.", level="warning")
+        await send_notice(ctx, "Word and spam filtering are already disabled. Link and media moderation remain active.", level="warning")
         return
 
     set_automod_enabled(False)
-    await log_action(ctx.guild, "AutoMod Disabled", ctx.author, reason="Automod manually disabled")
-    await send_notice(ctx, "Automod has been disabled.", level="success", title="AutoMod Updated")
+    await log_action(ctx.guild, "AutoMod Disabled", ctx.author, reason="Word and spam filtering manually disabled")
+    await send_notice(ctx, "Word and spam filtering are disabled. Link and media moderation remain active.", level="success", title="AutoMod Updated")
 
 
 @bot.command(name="enableautomod")
@@ -655,12 +655,12 @@ async def enable_automod(ctx):
         return
 
     if is_automod_enabled():
-        await send_notice(ctx, "Automod is already enabled.", level="warning")
+        await send_notice(ctx, "Word and spam filtering are already enabled.", level="warning")
         return
 
     set_automod_enabled(True)
-    await log_action(ctx.guild, "AutoMod Enabled", ctx.author, reason="Automod manually enabled")
-    await send_notice(ctx, "Automod has been enabled.", level="success", title="AutoMod Updated")
+    await log_action(ctx.guild, "AutoMod Enabled", ctx.author, reason="Word and spam filtering manually enabled")
+    await send_notice(ctx, "Word and spam filtering are enabled.", level="success", title="AutoMod Updated")
 
 
 @bot.command()

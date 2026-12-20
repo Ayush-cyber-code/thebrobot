@@ -334,11 +334,6 @@ async def on_message(message):
                 message_text=message.content,
             )
             return
-        try:
-            await handle_media_message(message)
-        except Exception:
-            pass
-
         result = detect_profanity_ultra(message.content)
         if result == "severe":
             await message.delete()
@@ -363,6 +358,12 @@ async def on_message(message):
                 message_text=message.content,
             )
             return
+
+    if not is_automod_bypass:
+        try:
+            await handle_media_message(message)
+        except Exception:
+            pass
 
         content = message.content.lower()
         if LINK_REGEX.search(content) and not is_allowed_link(content):
@@ -609,7 +610,7 @@ async def on_message_edit(before, after):
     is_ticket_channel = getattr(after.channel, "category_id", None) == TICKETS_CATEGORY_ID
     is_automod_bypass = bool(author_roles & AUTOMOD_BYPASS_ROLES) or is_ticket_channel
 
-    if automod_enabled and not is_automod_bypass:
+    if not is_automod_bypass:
         try:
             await handle_media_message(after)
         except Exception:
@@ -641,6 +642,7 @@ async def on_message_edit(before, after):
             )
             return
 
+    if not is_automod_bypass:
         content = after.content.lower()
         if LINK_REGEX.search(content) and not is_allowed_link(content):
             await after.delete()
